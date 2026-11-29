@@ -1,0 +1,61 @@
+@model IEnumerable<practical_08.Models.Inventory>
+@{
+}
+ViewBag.Title = "Inventory Management";
+<div style="max-width:1200px; margin:40px auto; padding:30px;
+background:white; border-radius:15px;
+box-shadow:0 5px 20px #ddd;">
+<h2 style="text-align:center; color:#4f46e5; margin-bottom:25px;">
+J ´
+u , ◆ Inventory Management
+</h2>
+<p>
+@Html.ActionLink("+ Add New Product", "Create", "Inventory",
+null, new
+{
+style = "display:inline-block; background:#4f46e5; color:white; padding:12px 20px; border-
+radius:8px; text-decoration:none; margin-bottom:20px;"
+})
+</p>
+<table style="width:100%; border-collapse:collapse; text-align:center;">
+<thead>
+<tr style="background:#4f46e5; color:white;">
+<th style="padding:14px;">Product ID</th>
+<th style="padding:14px;">Product Name</th>
+<th style="padding:14px;">Category</th>
+<th style="padding:14px;">Quantity</th>
+<th style="padding:14px;">Price (₹)</th>
+<th style="padding:14px;">Actions</th>
+</tr>
+</thead>
+<tbody>
+{
+@foreach (var item in Model)
+<tr style="border-bottom:1px solid #ddd;">
+<td style="padding:14px;">@item.ProductId</td>
+<td style="padding:14px;">@item.ProductName</td>
+<td style="padding:14px;">@item.Category</td>
+<td style="padding:14px;">@item.Quantity</td>
+<td style="padding:14px;">@item.Price.ToString("N2")</td>
+<td style="padding:14px; white-space:nowrap;">
+@Html.ActionLink("✏ Edit", "Edit",
+new { id = item.ProductId },
+new
+{
+style = "display:inline-block; background:#16a34a; color:white; padding:8px 12px;
+border-radius:6px; text-decoration:none; margin:3px;"
+})
+@Html.ActionLink(" ¯
+_ Delete", "Delete",
+new { id = item.ProductId },
+new
+{
+style = "display:inline-block; background:#dc2626; color:white; padding:8px 12px;
+border-radius:6px; text-decoration:none; margin:3px;"
+})
+</td>
+</tr>
+}
+</tbody>
+</table>
+</div>
