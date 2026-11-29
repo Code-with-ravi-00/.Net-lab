@@ -1,0 +1,28 @@
+@model practical_08.Models.Inventory
+@{
+}
+ViewBag.Title = "Delete Product";
+<div style="max-width:600px; margin:50px auto; padding:30px;
+background:white; border-radius:15px;
+box-shadow:0 5px 20px #ddd;">
+<h2 style="color:#dc2626;">Delete Product</h2>
+<p>Are you sure you want to delete this product?</p>
+<hr />
+<p><strong>Product ID:</strong> @Model.ProductId</p>
+<p><strong>Name:</strong> @Model.ProductName</p>
+<p><strong>Category:</strong> @Model.Category</p>
+<p><strong>Quantity:</strong> @Model.Quantity</p>
+<p><strong>Price:</strong> ₹@Model.Price</p>
+@using (Html.BeginForm("DeleteConfirmed", "Inventory",
+new { id = Model.ProductId },
+FormMethod.Post))
+{
+<button type="submit"
+style="background:#dc2626; color:white; padding:10px 20px;
+border:0; border-radius:6px; cursor:pointer;">
+Yes, Delete
+</button>
+@Html.ActionLink("Cancel", "Index", null,
+new { style = "margin-left:15px;" })
+}
+</div>
